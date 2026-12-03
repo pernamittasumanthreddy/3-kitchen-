@@ -38,7 +38,14 @@ function parseErrorMessage(payload: unknown): string {
   const p = payload as Record<string, unknown>;
   if (p.error && typeof p.error === "object") {
     const err = p.error as Record<string, unknown>;
-    if (typeof err.message === "string" && err.message) return err.message;
+    if (typeof err.message === "string" && err.message && err.message !== "Request failed.") {
+      return err.message;
+    }
+    if (err.details && typeof err.details === "object") {
+      const first = Object.values(err.details as Record<string, unknown>)[0];
+      if (Array.isArray(first) && typeof first[0] === "string") return first[0];
+      if (typeof first === "string") return first;
+    }
   }
   if (typeof p.detail === "string") return p.detail;
   return "Request failed. Please check your input.";
