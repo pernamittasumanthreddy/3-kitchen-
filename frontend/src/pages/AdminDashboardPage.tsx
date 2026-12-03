@@ -85,6 +85,23 @@ export function AdminDashboardPage() {
     }
   }
 
+  async function handleRoleChange(target: AuthUser, nextRole: RoleCode) {
+    setFeedback(null);
+    try {
+      const updated = await authService.updateUser(target.id, { role_code: nextRole });
+      setUsers((prev) => prev.map((u) => (u.id === updated.id ? updated : u)));
+      setFeedback({
+        type: "ok",
+        text: `Updated ${updated.email} role to ${updated.role_code}.`,
+      });
+    } catch (err) {
+      setFeedback({
+        type: "err",
+        text: err instanceof ApiError ? err.message : "Could not update user role.",
+      });
+    }
+  }
+
   return (
     <AppLayout
       title="Administration & Access Control"
@@ -206,8 +223,19 @@ export function AdminDashboardPage() {
                         <p className="font-medium text-espresso">{u.full_name}</p>
                         <p className="text-xs text-oliveink">{u.email}</p>
                       </td>
-                      <td className="py-3 pr-4 font-mono text-xs text-espresso">
-                        {u.role_code}
+                      <td className="py-3 pr-4">
+                        <select
+                          aria-label={`Role for ${u.email}`}
+                          value={u.role_code}
+                          onChange={(e) => handleRoleChange(u, e.target.value as RoleCode)}
+                          className="rounded-md border border-stoneborder bg-linen/60 px-2 py-1 font-mono text-xs text-espresso focus:border-sage focus:outline-none"
+                        >
+                          {roles.map((r) => (
+                            <option key={r.code} value={r.code}>
+                              {r.code}
+                            </option>
+                          ))}
+                        </select>
                       </td>
                       <td className="py-3 pr-4">
                         <span

@@ -182,6 +182,36 @@ export function LoginPage() {
               Create restaurant account
             </Link>
           </p>
+
+          <div className="mt-6 rounded-xl border border-stoneborder bg-sandstone/60 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-espresso">
+              Sample Dev Accounts (Password: <span className="font-mono">KitchenMind#2026</span>)
+            </p>
+            <div className="mt-2.5 grid grid-cols-2 gap-2">
+              {[
+                { label: "Super Admin", email: "admin@kitchenmind.local" },
+                { label: "Owner", email: "owner@kitchenmind.local" },
+                { label: "Head Chef", email: "chef@kitchenmind.local" },
+                { label: "Inventory Mgr", email: "inventory@kitchenmind.local" },
+              ].map((acct) => (
+                <button
+                  key={acct.email}
+                  type="button"
+                  onClick={() => {
+                    setEmail(acct.email);
+                    setPassword("KitchenMind#2026");
+                    setError(null);
+                  }}
+                  className="rounded-lg border border-stoneborder bg-white px-2.5 py-1.5 text-left text-xs hover:bg-linen transition-colors"
+                >
+                  <span className="block font-semibold text-espresso">{acct.label}</span>
+                  <span className="block truncate font-mono text-[11px] text-oliveink">
+                    {acct.email}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </div>
