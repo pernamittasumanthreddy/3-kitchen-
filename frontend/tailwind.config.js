@@ -9,9 +9,12 @@ export default {
         parchment: "#EAE3D5",
         stoneborder: "#E2DACB",
         espresso: "#222420",
+        obsidian: "#131613",
+        charcoal: "#1B1F1B",
         oliveink: "#595D53",
         sage: {
           DEFAULT: "#4B6B53",
+          light: "#6F9478",
           dark: "#3A5541",
           soft: "#EBF0EC",
         },
@@ -31,11 +34,12 @@ export default {
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
-        serif: ['"Fraunces"', "Georgia", "serif"],
+        serif: ['"Cormorant Garamond"', "Georgia", "serif"],
         mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
       },
       boxShadow: {
-        card: "0 1px 2px rgba(34, 36, 32, 0.05), 0 6px 20px rgba(34, 36, 32, 0.04)",
+        card: "0 1px 2px rgba(34, 36, 32, 0.05), 0 8px 24px rgba(34, 36, 32, 0.05)",
+        elevated: "0 12px 36px rgba(19, 22, 19, 0.14)",
       },
     },
   },

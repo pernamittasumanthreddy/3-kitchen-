@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 import {
   ChefHat,
   LayoutDashboard,
@@ -53,22 +54,22 @@ export function AppLayout({
 
   return (
     <div className="min-h-screen bg-linen text-espresso lg:flex">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-stoneborder bg-white lg:flex lg:flex-col">
-        <div className="border-b border-stoneborder px-5 py-5">
-          <BrandMark />
+      {/* Dark Charcoal-Olive Desktop Sidebar */}
+      <aside className="hidden w-64 shrink-0 border-r border-obsidian bg-obsidian text-linen lg:flex lg:flex-col">
+        <div className="border-b border-linen/10 px-5 py-5">
+          <BrandMark theme="dark" />
         </div>
 
         <div className="px-4 py-4">
-          <div className="rounded-lg border border-stoneborder bg-sandstone/70 px-3.5 py-2.5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-oliveink">
-              <ChefHat className="h-3.5 w-3.5 text-sage" />
+          <div className="rounded-xl border border-linen/10 bg-charcoal px-3.5 py-3">
+            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-ochre">
+              <ChefHat className="h-3.5 w-3.5" />
               Active Workspace
             </div>
-            <p className="mt-1 text-sm font-medium text-espresso">
+            <p className="mt-1 text-sm font-medium text-linen">
               {user?.role_name ?? "Kitchen Team"}
             </p>
-            <p className="text-xs text-oliveink truncate">{user?.email}</p>
+            <p className="truncate font-mono text-[11px] text-linen/65">{user?.email}</p>
           </div>
         </div>
 
@@ -82,8 +83,8 @@ export function AppLayout({
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                     isActive
-                      ? "bg-sage text-white"
-                      : "text-oliveink hover:bg-sandstone hover:text-espresso"
+                      ? "bg-sage text-linen"
+                      : "text-linen/70 hover:bg-charcoal hover:text-linen"
                   }`
                 }
               >
@@ -94,11 +95,11 @@ export function AppLayout({
           })}
         </nav>
 
-        <div className="border-t border-stoneborder p-3">
+        <div className="border-t border-linen/10 p-3">
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-rust hover:bg-rust-soft transition-colors"
+            className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-terracotta hover:bg-charcoal transition-colors"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -107,12 +108,12 @@ export function AppLayout({
       </aside>
 
       {/* Mobile Top Bar */}
-      <div className="flex items-center justify-between border-b border-stoneborder bg-white px-4 py-3 lg:hidden">
-        <BrandMark />
+      <div className="flex items-center justify-between border-b border-linen/10 bg-obsidian px-4 py-3 text-linen lg:hidden">
+        <BrandMark theme="dark" />
         <button
           type="button"
           onClick={() => setMobileOpen((v) => !v)}
-          className="rounded-lg border border-stoneborder p-2 text-espresso"
+          className="rounded-lg border border-linen/20 p-2 text-linen"
           aria-label="Toggle menu"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -120,7 +121,7 @@ export function AppLayout({
       </div>
 
       {mobileOpen && (
-        <div className="border-b border-stoneborder bg-white px-4 py-3 lg:hidden">
+        <div className="border-b border-linen/10 bg-obsidian px-4 py-3 text-linen lg:hidden">
           <nav className="space-y-1">
             {visibleNav.map((item) => {
               const Icon = item.icon;
@@ -131,7 +132,7 @@ export function AppLayout({
                   onClick={() => setMobileOpen(false)}
                   className={({ isActive }) =>
                     `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium ${
-                      isActive ? "bg-sage text-white" : "text-oliveink"
+                      isActive ? "bg-sage text-linen" : "text-linen/75"
                     }`
                   }
                 >
@@ -143,7 +144,7 @@ export function AppLayout({
             <button
               type="button"
               onClick={handleLogout}
-              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-rust"
+              className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-terracotta"
             >
               <LogOut className="h-4 w-4" />
               Sign Out
@@ -154,20 +155,27 @@ export function AppLayout({
 
       {/* Main Content */}
       <main className="flex-1">
-        <header className="border-b border-stoneborder bg-white/80 px-6 py-5 backdrop-blur-sm">
+        <header className="border-b border-stoneborder bg-white/90 px-6 py-5 backdrop-blur-sm">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="font-editorial text-2xl font-semibold text-espresso">{title}</h1>
+              <h1 className="font-editorial text-3xl font-semibold text-espresso">{title}</h1>
               {subtitle && <p className="mt-0.5 text-sm text-oliveink">{subtitle}</p>}
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-sage/30 bg-sage-soft px-3 py-1 text-xs font-medium text-sage-dark">
+              <span className="rounded-full border border-sage/30 bg-sage-soft px-3.5 py-1 font-mono text-xs font-medium text-sage-dark">
                 {user?.role_code ?? "AUTHENTICATED"}
               </span>
             </div>
           </div>
         </header>
-        <div className="mx-auto max-w-6xl px-6 py-6">{children}</div>
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="mx-auto max-w-6xl px-6 py-6"
+        >
+          {children}
+        </motion.div>
       </main>
     </div>
   );
