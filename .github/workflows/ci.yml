@@ -1,0 +1,80 @@
+name: KitchenMind CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: kitchenmind_test
+          POSTGRES_USER: kitchenmind
+          POSTGRES_PASSWORD: kitchenmind_dev_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Run Ruff lint
+        run: ruff check backend ml_engine
+      - name: Run Django system check
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.testing
+          DB_ENGINE: postgresql
+          POSTGRES_DB: kitchenmind_test
+          POSTGRES_USER: kitchenmind
+          POSTGRES_PASSWORD: kitchenmind_dev_password
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
+        run: python manage.py check
+      - name: Run Pytest suite
+        working-directory: backend
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.testing
+          DB_ENGINE: postgresql
+          POSTGRES_DB: kitchenmind_test
+          POSTGRES_USER: kitchenmind
+          POSTGRES_PASSWORD: kitchenmind_dev_password
+          POSTGRES_HOST: localhost
+          POSTGRES_PORT: 5432
+        run: pytest
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+      - name: TypeScript typecheck
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Run frontend unit tests
+        working-directory: frontend
+        run: npm test
+      - name: Build production bundle
+        working-directory: frontend
+        run: npm run build
