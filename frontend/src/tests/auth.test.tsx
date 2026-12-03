@@ -29,7 +29,7 @@ vi.stubGlobal(
 );
 
 describe("KitchenMind Phase 1 UI", () => {
-  it("renders landing page with editorial brand and no blue palette classes", async () => {
+  it("renders landing page with hero imagery and zero blue palette classes", async () => {
     const { container } = render(
       <Provider store={store}>
         <MemoryRouter>
@@ -39,10 +39,13 @@ describe("KitchenMind Phase 1 UI", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: /run every prep shift on live stock/i })
+      screen.getByRole("heading", { name: /predictive kitchen ops/i })
     ).toBeInTheDocument();
-    expect(await screen.findByText(/API Online/i)).toBeInTheDocument();
-    expect(container.innerHTML).not.toMatch(/bg-blue-|text-blue-|border-blue-|bg-indigo-|bg-sky-/);
+    expect(await screen.findAllByText(/API Online/i)).not.toHaveLength(0);
+    expect(container.innerHTML).toContain("/images/kitchen-hero.jpg");
+    expect(container.innerHTML).not.toMatch(
+      /bg-blue-|text-blue-|border-blue-|bg-indigo-|bg-sky-|bg-cyan-/
+    );
   });
 
   it("validates empty login submission cleanly", async () => {
@@ -55,7 +58,7 @@ describe("KitchenMind Phase 1 UI", () => {
       </Provider>
     );
 
-    await user.click(screen.getByRole("button", { name: /sign in/i }));
+    await user.click(screen.getByRole("button", { name: /^sign in$/i }));
     expect(screen.getByRole("alert")).toHaveTextContent(/enter both/i);
   });
 

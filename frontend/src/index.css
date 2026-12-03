@@ -9,10 +9,15 @@
   --km-border: #e2dacb;
   --km-ink: #222420;
   --km-ink-muted: #595d53;
+  --km-obsidian: #131613;
   --km-sage: #4b6b53;
   --km-terracotta: #c25e40;
   --km-ochre: #c48a3a;
   --km-rust: #9e3329;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -22,7 +27,7 @@ body {
 }
 
 .font-editorial {
-  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
 .tabular-nums {
